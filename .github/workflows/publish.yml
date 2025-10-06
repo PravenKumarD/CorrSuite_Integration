@@ -1,0 +1,76 @@
+name: publish
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+jobs:
+  build_and_publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Get next version
+      uses: reecetech/version-increment@2024.4.3
+      id: version
+      with:
+        scheme: semver
+        increment: patch
+    - name: Extract branch name
+      id: branch_name
+      run: echo "tag_name=$(echo ${GITHUB_REF#refs/tags/})" >> $GITHUB_ENV
+    - name: Login to GitHub Container Registry
+      uses: docker/login-action@v1
+      with:
+        registry: ghcr.io
+        username: ${{ vars.DOCKER_REPO_USER }}
+        password: ${{ secrets.PKG_REPO_TOKEN }}
+    - name: Build and push Api Docker Image
+      run: | 
+        docker build . --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-api:${{ env.tag_name }} -f Dockerfile
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-api:${{ env.tag_name }}
+    - name: Build Postgres Database Image
+      run: |
+        docker build ./postgres --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-db:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-db:${{ env.tag_name }}
+    - name: Build Liquibase Image
+      run: |
+        docker build ./liquibase --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-dbmgr:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-dbmgr:${{ env.tag_name }}
+    - name: Build and push Data Scanner Docker Image
+      run: | 
+        docker build . --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-datascanner:${{ env.tag_name }} -f Dockerfile.datascanner
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-datascanner:${{ env.tag_name }}
+    - name: Build and push Configuration UI Docker Image
+      run: | 
+        docker build . --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-appconfig:${{ env.tag_name }} -f Dockerfile.appconfig
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-appconfig:${{ env.tag_name }}
+    - name: Build and push UI along with NgInx
+      run: | 
+        docker build . --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-web:${{ env.tag_name }} -f Dockerfile.web
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-web:${{ env.tag_name }}
+    - name: Build and push Prometheus Docker Image
+      run: | 
+        docker build ./monitoring/prometheus --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-prometheus:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-prometheus:${{ env.tag_name }}
+    - name: Build and push Grafana Docker Image
+      run: | 
+          docker build ./monitoring/grafana --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-grafana:${{ env.tag_name }}
+          docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-intg-grafana:${{ env.tag_name }}
+
+    - name: Build and push Node Exporter
+      run: | 
+        docker build ./monitoring/node-exporter --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-node-exporter:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-node-exporter:${{ env.tag_name }}
+    - name: Build and push Blackbox Exporter
+      run: | 
+        docker build ./monitoring/blackbox-exporter --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-blackbox-exporter:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-blackbox-exporter:${{ env.tag_name }}
+    - name: Build and push cAdvisor
+      run: | 
+        docker build ./monitoring/cAdvisor --build-arg TAG_NAME=${{ env.tag_name }} --tag ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-cadvisor:${{ env.tag_name }}
+        docker push ghcr.io/${{ vars.DOCKER_REPO_USER }}/corr-cadvisor:${{ env.tag_name }}
+
+    - name: Upload Installer
+      uses: actions/upload-artifact@v4
+      with:
+        name: docker-installer
+        path: ./Installer/

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="Tag-fresh-db" author="vinayak.hegde">
+        <tagDatabase tag="fresh-db" />
+    </changeSet>
+    <changeSet author="anoop.cm" id="import_export_schema" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_schema.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_schema.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="anoop.cm" id="import_export_schema" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_schema.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_schema.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+
+    <changeSet id='Tag-import_export_schema' author="anoop.cm">
+        <tagDatabase tag="import_export_schema" />
+    </changeSet>
+
+    <changeSet author="anoop.cm" id="import_export_seeder" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="anoop.cm" id="import_export_seeder" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder' author="anoop.cm">
+        <tagDatabase tag="import_export_seeder" />
+    </changeSet> 
+
+
+    <changeSet author="m.najeem" id="import_export_seeder_13_1" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder_13_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder_13_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="m.najeem" id="import_export_seeder_13_1" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder_13_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder_13_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder_13_1' author="m.najeem">
+        <tagDatabase tag="import_export_seeder_13_1" />
+    </changeSet>
+
+    <changeSet author="m.najeem" id="import_export_schema_13_1" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_schema_13_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_schema_13_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="m.najeem" id="import_export_schema_13_1" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_schema_13_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_schema_13_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_schema_13_1' author="m.najeem">
+        <tagDatabase tag="import_export_schema_13_1" />
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_1" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder_13_1_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder_13_1_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_1" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder_13_1_1.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder_13_1_1.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder_13_1_1' author="bhagavab">
+        <tagDatabase tag="import_export_seeder_13_1_1" />
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_2" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder_13_1_2.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder_13_1_2.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_2" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder_13_1_2.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder_13_1_2.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder_13_1_2' author="bhagavab">
+        <tagDatabase tag="import_export_seeder_13_1_2" />
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_3" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder_13_1_3.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder_13_1_3.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="bhagavab" id="import_export_seeder_13_1_3" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder_13_1_3.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder_13_1_3.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder_13_1_3' author="bhagavab">
+        <tagDatabase tag="import_export_seeder_13_1_3" />
+    </changeSet>    
+    <changeSet author="mrinal.c" id="import_export_seeder_13_2" context="mssql">
+        <sqlFile
+            path="changelogs/base/sql/MSSQL/import_export_seeder_13_2.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/MSSQL/R-import_export_seeder_13_2.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet author="mrinal.c" id="import_export_seeder_13_2_postgres" context="postgres">
+        <sqlFile
+            path="changelogs/base/sql/Postgres/import_export_seeder_13_2.sql"
+            splitStatements="true"
+            stripComments="true" />
+        <rollback>
+            <sqlFile
+                path="changelogs/base/sql/Postgres/R-import_export_seeder_13_2.sql"
+                splitStatements="true"
+                stripComments="true" />
+        </rollback>
+    </changeSet>
+    <changeSet id='Tag-import_export_seeder_13_2' author="mrinal.c" context="mssql,postgres">
+        <tagDatabase tag="import_export_seeder_13_2" />
+    </changeSet>
+
+</databaseChangeLog> 

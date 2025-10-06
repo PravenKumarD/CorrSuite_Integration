@@ -1,0 +1,46 @@
+<div class="cls-edit-target">
+@if (target != null) {
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Destination</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Destination">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Type</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Type">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Format</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Format">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Is Active</div>
+        <div class="cls-edit-form-value">
+            <p-checkbox [(ngModel)]="target.IsActive" binary="true"></p-checkbox>
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Attributes</div>
+        <div class="cls-edit-form-value">
+            <!-- <input pInputText type="text" [(ngModel)]="target.Attributes"> -->
+            <ngx-monaco-editor class="my-code-editor" (onInit)="initEditor($event)"
+            [(ngModel)]="code" [options]="editorOptions"></ngx-monaco-editor>
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Event Class</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.EventClass">
+        </div>
+    </div>
+    <div class="cls-button-row">
+        <button pButton label="Cancel" class="p-button-secondary" (click)="close()"></button>
+        <button pButton label="Save" (click)="save()"></button>
+    </div>
+}
+</div>

@@ -1,0 +1,87 @@
+<div class="cls-edit-listener">
+    @if (listener != null) {
+    <div class="cls-edit-listener-form">
+        <div class="cls-edit-listener-header">
+            <span [class]="style.getCategoryClassName(listener)">
+                {{ listener.BulkSync ? "Bulk Sync Listener" : "Realtime Sync Listener" }}
+            </span>
+            <span class="cls-badge" [style.background]="listener.Color" style="margin-left:20px">
+                {{ listener.Tag }}
+            </span>
+        </div>
+        <div class="cls-form-row-3">
+            <div class="cls-edit-listener-section cls-edit-form-section" style="width: 33%;">
+                <div class="cls-edit-form-label">Event Name</div>
+                <div class="cls-edit-form-value">
+                    <input type="text" pInputText [(ngModel)]="listener.EventName" readonly/>
+                </div>
+            </div>
+            <div class="cls-edit-listener-section cls-edit-form-section" style="width: 33%;">
+                <div class="cls-edit-form-label">Entity Name</div>
+                <div class="cls-edit-form-value">
+                    <input type="text" pInputText [(ngModel)]="listener.EntityName" readonly/>
+                </div>
+            </div>
+            <div class="cls-edit-listener-section cls-edit-form-section" style="width: 33%;">
+                <div class="cls-edit-form-label">Category</div>
+                <div class="cls-edit-form-value">
+                    <input type="text" pInputText [(ngModel)]="listener.Destination" readonly/>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">
+                Frequency
+                <i class="fa-solid fa-question-circle" pTooltip="Enter a valid cron expression"></i>
+            </div>
+            <div class="cls-edit-form-value">
+                <input type="text" pInputText [(ngModel)]="listener.Frequency" />
+            </div>
+        </div>
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">
+                Batch Size
+                <i class="fa-solid fa-question-circle" pTooltip="How many records to export in single batch"></i>
+            </div>
+            <div class="cls-edit-form-value">
+                <input type="text" pInputText [(ngModel)]="listener.BatchSize" />
+            </div>
+        </div>
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">
+                Nap Time (ms) <i class="fa-solid fa-question-circle" pTooltip="The time to wait between each Batch"></i>
+            </div>
+            <div class="cls-edit-form-value">
+                <input type="text" pInputText [(ngModel)]="listener.NapTime" />
+            </div>
+        </div>
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">Group Name</div>
+            <div class="cls-edit-form-value">
+                <input type="text" pInputText [(ngModel)]="listener.GroupName" />
+            </div>
+        </div>
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">Sequence</div>
+            <div class="cls-edit-form-value">
+                <input type="text" pInputText [(ngModel)]="listener.Sequence" />
+            </div>
+        </div>
+        <div class="cls-edit-listener-section cls-edit-form-section">
+            <div class="cls-edit-form-label">Is Active</div>
+            <div class="cls-edit-form-value">
+                <!-- <input type="text" pInputText [(ngModel)]="listener.IsActive" /> -->
+                <p-checkbox 
+                    [(ngModel)]="listener.IsActive" 
+                    [binary]="true" 
+                    inputId="binary" />
+            </div>
+        </div>
+        <div class="cls-button-row">
+            <!-- <button pButton type="button" severity="secondary" label="Cancel" (click)="cancelEdit()"></button> -->
+            <button pButton type="button" label="Save" (click)="saveListener()"></button>
+        </div>
+    </div>
+    }
+</div>

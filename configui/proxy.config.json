@@ -1,0 +1,14 @@
+{
+    "/api/corr/config": {
+      "target": "http://localhost:5264",
+      "secure": false
+    },
+    "/api/localadmin": {
+      "target": "http://localhost:9084",
+      "secure": false
+    },
+    "/api": {
+      "target": "http://localhost:5007",
+      "secure": false
+    }
+}

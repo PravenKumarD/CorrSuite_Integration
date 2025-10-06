@@ -1,0 +1,107 @@
+name: Windows Service Build and Publish
+
+on:
+  #workflow_dispatch:
+  push:
+    tags:
+      - 'v*.*.*'
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+
+    env:
+      DOTNET_VERSION: '8.0.x'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Get next version
+        uses: reecetech/version-increment@2024.4.3
+        id: version
+        with:
+          scheme: semver
+          increment: patch
+      - name: Extract branch name
+        id: branch_name
+        run: echo "TAG_NAME=${env:GITHUB_REF_NAME}" >> $env:GITHUB_ENV
+        shell: pwsh
+
+      - name: Build Angular App (install deps)
+        working-directory: ./configui
+        run: npm install
+      - name: Build Abgular App (build)
+        working-directory: ./configui
+        run: npm run build:winprod
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore Dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      - name: Publish Api as Windows .exe (Self-contained)
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./artifacts/api api
+
+      - name: Publish Datascanner as Windows .exe (Self-contained)
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./artifacts/datascanner DataScanner
+
+      - name: Publish appconfig as Windows .exe (Self-contained)
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./artifacts/appconfig appconfig
+      
+      - name: Publish Config Utility as Windows .exe (Self-contained)
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./artifacts/config ConfigUtility
+      
+      - name: Publish Config Utility Independently for Config Utility
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./configutil ConfigUtility
+      
+      - name: Copy the config files for DB upgrade
+        run: robocopy ".\liquibase\liquibase\changelogs" ".\artifacts\config\changelogs" /E
+        continue-on-error: true
+
+      - name: Copy the Automator files
+        run: robocopy ".\Automator" ".\artifacts\config\Automator" /E
+        continue-on-error: true
+      
+      - name: Copy the Automator files for config utility
+        run: robocopy ".\Automator" ".\configutil\Automator" /E
+        continue-on-error: true
+
+      - name: Create version file
+        run: |
+          $fileName = ".\artifacts\version.txt"
+          "appversion=$env:TAG_NAME" | Out-File -FilePath $fileName -Encoding utf8
+          Get-ChildItem
+        shell: pwsh
+
+      - name: Create version file for config util
+        run: |
+          $fileName = ".\configutil\version.txt"
+          "appversion=$env:TAG_NAME" | Out-File -FilePath $fileName -Encoding utf8
+          Get-ChildItem
+        shell: pwsh
+
+      - name: Copy the install bat file
+        run: copy ".\ConfigUtility\install.bat" ".\artifacts\config\install.bat"
+        continue-on-error: true
+      
+      - name: Copy the config bat file
+        run: copy ".\ConfigUtility\config.bat" ".\configutil\config.bat"
+        continue-on-error: true
+
+      - name: Upload Windows Executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-windows-executable
+          path: ./artifacts/
+
+      - name: Upload Windows Executable for Config Utility
+        uses: actions/upload-artifact@v4
+        with:
+          name: configutility-windows
+          path: ./configutil/
+

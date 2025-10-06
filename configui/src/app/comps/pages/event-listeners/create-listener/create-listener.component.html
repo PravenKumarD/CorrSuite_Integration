@@ -1,0 +1,204 @@
+<div class="cls-create-listener-container">
+    <div class="cls-page-header">
+        <span>
+            Create a new Listener
+        </span>
+        <span>
+            You can create a new bulk sync listener or a real time sync listener with required targets
+        </span>
+    </div>
+    <div class="cls-create-listener-form">
+        <p-stepper>
+            <p-stepperPanel header="Create Listener">
+                <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
+                    <div class="cls-page-header">
+                        <span>Add new listener</span>
+                        <span>You can create and configure a new Real time or Bulk sync listener</span>
+                        <span class="cls-actios-section" pTooltip="Next Step">
+                            <button severity="warning" pButton type="button" label="Cancel" (click)="goBack()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <button severity="info" pButton type="button" label="Next" (click)="next(nextCallback)">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="cls-edit-listener">
+                        @if (listener != null) {
+                        <div class="cls-edit-listener-form">
+                            <div class="cls-form-row">
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Event Name</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.EventName"/>
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Entity Name</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.EntityName"/>
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Category</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.Destination"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cls-form-row">
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Frequency</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.Frequency" />
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Nap Time</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="number" min="0" pInputText [(ngModel)]="listener.NapTime" />
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Group Name</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.GroupName" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cls-form-row">
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Batch Size</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="number" min="1" pInputText [(ngModel)]="listener.BatchSize" />
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Bulk Sync</div>
+                                    <div class="cls-edit-form-value">
+                                        <!-- <input type="text" pInputText [(ngModel)]="listener.Destination"/> -->
+                                        <p-dropdown 
+                                            [options]="categories" 
+                                            (onChange)="setValue($event)"
+                                            optionLabel="Name" 
+                                            placeholder="Bulk or Real Time" appendTo="body" />
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Is Active</div>
+                                    <div class="cls-edit-form-value">
+                                        <p-checkbox 
+                                            [(ngModel)]="listener.IsActive" 
+                                            [binary]="true" 
+                                            inputId="binary" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cls-form-row">
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Tag</div>
+                                    <div class="cls-edit-form-value">
+                                        <input type="text" pInputText [(ngModel)]="listener.Tag" />
+                                    </div>
+                                </div>
+                                <div class="cls-edit-listener-section cls-edit-form-section cls-33pc">
+                                    <div class="cls-edit-form-label">Color</div>
+                                    <div class="cls-edit-form-value" style="width: 40px">
+                                        <p-colorPicker [(ngModel)]="listener.Color" appendTo="body"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </ng-template>
+            </p-stepperPanel>
+            <p-stepperPanel header="Create Listener Config">
+                <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback" let-index="index">
+                    <div class="cls-page-header">
+                        <span>Configure your Listener Source config</span>
+                        <span>Configure your listener source data configurations</span>
+                        <span class="cls-actios-section" pTooltip="Next Step">
+                            <button severity="info" pButton type="button" label="Next" (click)="next(nextCallback)">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="cls-edit-listener-config">
+                        <div class="cls-edit-query">
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">Event Type (query, api, etc)</div>
+                                <div class="cls-edit-form-value">
+                                    <input pInputText type="text" [(ngModel)]="eventconfig.EventType">
+                                </div>
+                            </div>
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">Data (can be sql query or any data to help this event listener)</div>
+                                <div class="cls-edit-form-value cls-border">
+                                    <ngx-monaco-editor class="my-code-editor" (onInit)="initSqlEditor($event)"
+                                    style="height:300px; width: 100%;"
+                                    [(ngModel)]="eventconfig.Data" [options]="editorOptions"></ngx-monaco-editor>
+                                </div>
+                            </div>
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">API URL</div>
+                                <div class="cls-edit-form-value">
+                                    <input pInputText type="text" [(ngModel)]="eventconfig.ApiUrl">
+                                </div>
+                            </div>
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">API Key</div>
+                                <div class="cls-edit-form-value">
+                                    <input pInputText type="text" [(ngModel)]="eventconfig.ApiKey">
+                                </div>
+                            </div>
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">API Secret</div>
+                                <div class="cls-edit-form-value">
+                                    <input pInputText type="text" [(ngModel)]="eventconfig.ApiSecret">
+                                </div>
+                            </div>
+                            <div class="cls-edit-form-section">
+                                <div class="cls-edit-form-label">Other Attributes</div>
+                                <div class="cls-edit-form-value cls-border">
+                                    <ngx-monaco-editor class="my-code-editor"
+                                    [(ngModel)]="eventconfig.OtherAttributes" [options]="editorOptions2">
+                                    </ngx-monaco-editor>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-stepperPanel>
+            <p-stepperPanel header="Create Destinations">
+                <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback" let-index="index">
+                    <app-target [targets]="targets" (nextEvent)="next(nextCallback)"></app-target>
+                </ng-template>
+            </p-stepperPanel>
+            <p-stepperPanel header="Complete">
+                <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback" let-index="index">
+                    <div class="cls-complete-listener-container">
+                        <div class="cls-review-message" *ngIf="!createdSuccessfully">
+                            Please review the values and click on the Create Listener button to create the listener.
+                        </div>
+                        <div class="cls-action-button" *ngIf="!createdSuccessfully">
+                            <button pButton type="button" label="Create Listener" (click)="createListener()">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    
+                        <div class="cls-complete-listener" *ngIf="createdSuccessfully">
+                            <div>Listener created successfully</div>
+                            <div>You can now start using the listener</div>
+                            <div>
+                                <button pButton type="button" label="View Listeners" (click)="goBack()">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-stepperPanel>
+        </p-stepper>
+    </div>
+</div>

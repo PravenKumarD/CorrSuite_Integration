@@ -1,0 +1,29 @@
+<div class="cls-add-new-query">
+    @if (eventListenerQuery != null) {
+    <div class="cls-edit-form-section">
+        <div class="cls-edit-form-label">Name</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="eventListenerQuery.Name">
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">Description</div>
+            <div class="cls-edit-form-value">
+                <input pInputText type="text" [(ngModel)]="eventListenerQuery.Description">
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">Query</div>
+            <div class="cls-form-value cls-border">
+                <ngx-monaco-editor class="my-code-editor" (onInit)="initSqlEditor($event)"
+                style="height:400px; width: 100%;"
+                [(ngModel)]="eventListenerQuery.Query" [options]="editorOptions"></ngx-monaco-editor>
+            </div>
+        </div>
+
+        <div class="cls-button-row">
+            <button pButton severity="secondary" label="Cancel" (click)="closeDialog(false)"></button>
+            <button pButton type="button" label="Save" (click)="saveQuery()"></button>
+        </div>
+    </div>
+    }
+</div>

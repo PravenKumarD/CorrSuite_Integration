@@ -1,0 +1,177 @@
+<div class="cls-configure-container">
+    <div class="cls-config-not-done cls-page-header" *ngIf="!configDone">
+        <span>Configuration is not Done.</span>
+        <span>
+            Please configure the integration to get started.
+        </span>
+    </div>
+    <div class="cls-config-done cls-page-header" *ngIf="configDone">
+        <span>Configuration is Done.</span>
+        <span>
+            You can modify the configuration and save again.
+        </span>
+        <span class="cls-actios-section">
+            <button pButton type="button" label="View Lilsteners" (click)="viewListeners()">
+                <i class="fa-regular fa-gear-code"></i>
+            </button>
+        </span>
+    </div>
+    <div class="cls-configurations">
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-100pc">
+                <div class="cls-config-item-title">Automator Server URL</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" 
+                    placeholder="http://eflow.example.internal:8081"
+                    [(ngModel)]="config.automatorServer" />
+                </div>
+            </div>
+            <!-- <div class="cls-config-item">
+                <div class="cls-config-item-title">Automator Port</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.automatorPort" />
+                </div>
+            </div> -->
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-75pc">
+                <div class="cls-config-item-title">Automator Api Key</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" 
+                        placeholder="This is usually a GUID found in AutomatorAPI_AuthAndAuth.json"
+                        [(ngModel)]="config.automatorApiKey" />
+                </div>
+            </div>
+            <div class="cls-config-item">
+                <div class="cls-config-item-title">Automator Timeout</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.automatorTimeout" />
+                </div>
+            </div>
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-100pc">
+                <div class="cls-config-item-title">
+                    <span>
+                        eFlow Server URL
+                    </span>
+                    <span class="cls-badge cls-not-connected" *ngIf="eFlowConnected == -1">Not Tested</span>
+                    <span class="cls-badge cls-not-connected" *ngIf="eFlowConnected == 0">Not Connected</span>
+                    <span class="cls-badge cls-connected" *ngIf="eFlowConnected == 1">Connected</span>
+                </div>
+                <div class="cls-field-with-test">
+                    <div>
+                        <input type="text" pInputText class="cls-config-item-value" 
+                            (ngModelChange)="eFlowConnected = -1"
+                            placeholder="http://eflow.example.internal:8081"
+                            [(ngModel)]="config.eflowServer" />
+                    </div>
+                    <div>
+                        <button pButton type="button" label="Test" (click)="testeFlowConnection()" [disabled]="config.eflowServer == null || config.eflowServer == ''"></button>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="cls-config-item">
+                <div class="cls-config-item-title">eFlow Port</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.eflowPort" />
+                </div>
+            </div> -->
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-50pc">
+                <div class="cls-config-item-title">eFlow Client Name</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.eflowClientName" />
+                </div>
+            </div>
+            <div class="cls-config-item cls-50pc">
+                <div class="cls-config-item-title">eFlow Client ID</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.eflowClientId" />
+                </div>
+            </div>
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-50pc">
+                <div class="cls-config-item-title">CBS API URL</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.CBSAPIURL" />
+                </div>
+            </div>
+            <div class="cls-config-item cls-50pc">
+                <div class="cls-config-item-title">PrintQueue API URL</div>
+                <div>
+                    <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.PrintQueueAPIURL" />
+                </div>
+            </div>            
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-100pc">
+                <div class="cls-config-item-title">
+                    <span>
+                        Corr Business DB Connection String
+                        <i class="fa-solid fa-circle-question" [pTooltip]="connStringHelpText" [escape]="false"></i>
+                    </span>
+                    <span class="cls-badge cls-not-connected" *ngIf="eFlowConnected == -1">Not Tested</span>
+                    <span class="cls-badge cls-not-connected" *ngIf="bizDbConnected == 0">Not Connected</span>
+                    <span class="cls-badge cls-connected" *ngIf="bizDbConnected == 1">Connected</span>
+                </div>
+                <div class="cls-field-with-test">
+                    <div>
+                        <textarea type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.corrBizDbConnStr"
+                            rows="2" (ngModelChange)="bizDbConnected = -1"></textarea>
+                    </div>
+                    <div>
+                        <button pButton type="button" label="Test" (click)="testConnection('biz')" [disabled]="config.corrBizDbConnStr == null || config.corrBizDbConnStr == ''"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-100pc">
+                <div class="cls-config-item-title">
+                    <span>
+                        Corr Txn DB Connection String
+                        <i class="fa-solid fa-circle-question" [pTooltip]="connStringHelpText" [escape]="false"></i>
+                    </span>
+                    <span class="cls-badge cls-not-connected" *ngIf="eFlowConnected == -1">Not Tested</span>
+                    <span class="cls-badge cls-not-connected" *ngIf="txnDbConnected == 0">Not Connected</span>
+                    <span class="cls-badge cls-connected" *ngIf="txnDbConnected == 1">Connected</span>
+                </div>
+                <div class="cls-field-with-test">
+                    <div>
+                        <textarea type="text" pInputText class="cls-config-item-value" [(ngModel)]="config.corrTxnDbConnStr"
+                            (ngModelChange)="txnDbConnected = -1"
+                            rows="2"></textarea>
+                    </div>
+                    <div>
+                        <button pButton type="button" label="Test" (click)="testConnection('txn')" [disabled]="config.corrTxnDbConnStr == null || config.corrTxnDbConnStr == ''"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cls-form-row">
+            <div class="cls-config-item cls-100pc">
+                <div class="cls-config-item-title">Enable multi plant Integration</div>
+                <div class="cls-multi-plant">
+                    <p-inputSwitch [(ngModel)]="config.multiPlantEnabled"></p-inputSwitch>
+                    <span *ngIf="config.multiPlantEnabled">Please Make sure plant Id mapping is done on the settings page.</span>
+                </div>
+            </div>
+        </div>
+        <!-- <div *ngFor="let c of configurations" class="cls-config-item">
+            <div class="cls-config-item-title">{{c.Key}}</div>
+            <div>
+                <input type="text" pInputText class="cls-config-item-value" [(ngModel)]="c.Value" />
+            </div>
+        </div> -->
+    </div>
+    <div class="cls-button-row">
+        <button pButton severity="secondary" type="button" label="Cancel" (click)="cancel()"></button>
+        <button pButton type="button" label="Save" (click)="saveConfigurations()"></button>
+    </div>
+</div>
+<div class="cls-version">
+    <span>Corr Suite Integration: {{ configService.version() }}</span>
+</div>

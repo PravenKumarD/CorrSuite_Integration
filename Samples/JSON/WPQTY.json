@@ -1,0 +1,40 @@
+{
+  "WorkInProgresses": [
+    {
+	  "TransactionType": "Update",
+      "TRANSACTIONINDEX": 1,
+      "PLANTID": "PLANT1",
+      "WORKCENTERID": "WC1",
+      "ORDERID": "ORD123",
+      "PARTID": "PART1",
+      "OPERATIONNO": 1,
+      "OPERATIONSPLITID": 1,
+      "LOADID": "LOAD1",
+      "UNITNO": 1,
+      "TOTALLOADQTY": 100,
+      "STACKCOUNT": 10,
+      "LOADSIZE": 50,
+      "REPRINTINDICATOR": "N",
+      "STRAPPATTERN": "PatternA",
+      "COMPRESSION": 5,
+      "STACKINGPATTERN": "StackA",
+      "PROTECTCODE": "PCODE1",
+      "CONVEYORINFO": "ConveyorA",
+      "PALLETTYPE": "TypeA",
+      "EVENTDATETIME": "2023-01-01T08:00:00",
+      "EVENTTIME": "08:00",
+      "STEPNO": 1.1,
+      "SAPPOID": 12345,
+      "WASTEDQUANTITY": 2,
+      "INTERNALSPECID": "SPEC1",
+      "ORIGINALQUANTITY": 1000,
+      "LOTID": "LOT1",
+      "CONSUMEDQTY": "50",
+      "WEIGHT": 25.5,
+      "CALCULATEDWEIGHT": 25.0,
+      "STATUS": 1,
+      "CONSUMINGORDERID": "CORDER1",
+      "CONSUMINGPARTID": "CPART1"
+    }
+  ]
+}

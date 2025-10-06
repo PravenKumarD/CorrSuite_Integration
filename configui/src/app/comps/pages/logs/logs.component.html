@@ -1,0 +1,76 @@
+<div class="cls-event-listener-container">
+    <div class="cls-event-listeners" [style.height.px]="getListenerContainerHeight()">
+        <div class="cls-page-header">
+            <span>Log Files</span>
+            <span>View and download the log files</span>
+            <span class="cls-actios-section">
+                <span class="cls-date-filter">Filter the logs by Date: </span>
+                <div style="width: 200px; display: inline-block;">
+                    <p-calendar styleClass="cls-calendar"
+                        [(ngModel)]="filterDate" 
+                        [iconDisplay]="'input'" 
+                        [showIcon]="true" 
+                        inputId="icondisplay" (onSelect)="filterByDate($event)"/>
+                </div>
+                <button pButton severity="warning" pTooltip="Download Selected" label="Download" (click)="download()">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                </button>
+                <button pButton type="button" pTooltip="Refresh" label="Refresh" (click)="getListOfLogFiles()">
+                    <i class="fa-solid fa-refresh"></i>
+                </button>
+            </span>
+        </div>
+        <p-table [value]="logFiles" [scrollHeight]="getListenerTableHeight()" [scrollable]="true" #logstable
+            [tableStyle]="{ 'min-width': '50rem', width: '100%' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th></th>
+                    <th>File Name</th>
+                    <th>File Size</th>
+                    <th>Last modified</th>
+                    <th>Last modified Time</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-file>
+                <tr>
+                    <td>
+                        <p-checkbox 
+                            [(ngModel)]="file.Selected" 
+                            [binary]="true" 
+                            inputId="binary" />
+                    </td>
+                    <td>
+                        <span (click)="getFileContent(file.FileName)">{{ file.FileName }}</span>
+                    </td>
+                    <td>
+                        <span>{{ file.Size }}</span>
+                    </td>
+                    <td>
+                        <span>{{ file.TimeDiffDelta | timeAgo }}</span>
+                    </td>
+                    <td>
+                        <span>{{ file.LastModified | date:'MMM-dd HH:mm:ss' }}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+<p-dialog header="{{selectedFile}}" [modal]="true" [(visible)]="showLiveLogs" *ngIf="showLiveLogs" 
+    [style]="{ width: '80vw', height: '80vh' }" (visibleChange)="closeLogs($event)">
+    <div class="cls-logs-container">
+        <div></div>
+        <div class="cls-logs-content">
+            <pre [innerHTML]="logFileContent" class="cls-log-content"></pre>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <div class="cls-log-ctrl">
+        <p-checkbox 
+            [(ngModel)]="autoRefresh" 
+            [binary]="true" 
+            label="Auto Refresh"
+            inputId="binary" />
+        </div>
+    </ng-template>
+</p-dialog>

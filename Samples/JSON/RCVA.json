@@ -1,0 +1,88 @@
+{
+  "ConvertingProductions": [
+    {
+      "TRANSACTIONINDEX": 1,
+      "PLANTID": "PLANT1",
+      "WORKCENTERID": "WC1",
+      "ORDERID": "ORD123",
+      "PARTID": "PART1",
+      "OPERATIONNO": 1,
+      "OPERATIONSPLITID": 1,
+      "LOTID": "LOT1",
+      "CONVERTORDERID": "CORDER1",
+      "CONVERTPARTID": "CPART1",
+      "LASTEDITTIME": "17:00",
+      "LASTEDITDATE": "2023-01-01T17:00:00",
+      "Production": {
+        "SETUPSTARTDATE": "2023-01-01T08:00:00",
+        "SETUPSTARTTIME": "08:00",
+        "SETUPENDDATE": "2023-01-01T09:00:00",
+        "SETUPENDTIME": "09:00",
+        "RUNSTARTDATE": "2023-01-01T09:10:00",
+        "RUNSTARTTIME": "09:10",
+        "RUNENDDATE": "2023-01-01T16:00:00",
+        "RUNENDTIME": "16:00",
+        "SETUPTOTAL": 60,
+        "RUNTOTAL": 420,
+        "GOODQUANTITY": 1000,
+        "SHIFTID": "SHIFT1",
+        "TEAMID": "TEAM1",
+        "TEAMSIZE": 5,
+        "INPUTSHEETWIDTH": 100.5,
+        "INPUTSHEETLENGTH": 200.5,
+        "NUMBEROUT": 2,
+        "NUMBERIN": 1,
+        "COMPLETEINDICATOR": "Y",
+        "OPERATIONLINK": 10,
+        "ORIGWORKCENTERID": "OWC1",
+        "SCHEDWORKCENTERID": "SWC1",
+        "PRODUCTIONDATE": "2023-01-01T00:00:00",
+        "REVIEWEDFLAG": 1,
+        "SCHEDWORKCENTER": "SWC1",
+        "STEPNO": 1.1,
+        "DIRECTMACHINEHOURS": 8,
+        "DIRECTLABORHOURS": 4,
+        "COMMENTS": "Sample comment",
+        "SETUPPERCENT": 90,
+        "GOODITEMS": 950,
+        "GOODQUANTITYBEFOREREVIEW": 900,
+        "SHIFTSTARTDATETIME": "2023-01-01T08:00:00",
+        "SHIFTENDDATETIME": "2023-01-01T16:00:00"
+      },
+      "Waste": [
+        {
+          "WASTEWEIGHT": 10.5,
+          "WASTESHEETS": 5,
+          "WASTEREASON": "ReasonA",
+          "WASTECODE": "WCOD1",
+          "WASTECATEGORY": 2,
+          "SHIFTID": "SHIFT1",
+          "TEAMID": "TEAM1",
+          "TEAMSIZE": 4,
+          "EVENTDATE": "2023-01-01T08:00:00",
+          "EVENTTIME": "08:00",
+          "OPERATIONLINK": 100,
+          "AUXILIARYINFO": "Aux info"
+        }
+      ],
+      "DownTime": [
+        {
+          "DOWNTIMEREASON": "ReasonA",
+          "DOWNTIMEREASONCODE": "DRC1",
+          "SHIFTID": "SHIFT1",
+          "TEAMID": "TEAM1",
+          "TEAMSIZE": 4,
+          "STARTDATE": "2023-01-01T08:00:00",
+          "STARTTIME": "08:00",
+          "ENDDATE": "2023-01-01T10:00:00",
+          "ENDTIME": "10:00",
+          "OPERATIONLINK": 100,
+          "DOWNCATEGORY": 2,
+          "MACHINEHOURS": 3,
+          "LABORHOURS": 2,
+          "COMMENTS": "Sample comment"
+        }
+      ]
+    }
+  ]
+}

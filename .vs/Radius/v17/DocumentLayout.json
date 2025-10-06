@@ -1,0 +1,419 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Git\\CorrSuiteIntegration\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{054B718A-F5C9-4450-9D56-63592C6887AB}|UnitTesting\\UnitTesting.csproj|c:\\git\\corrsuiteintegration\\unittesting\\suppliertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054B718A-F5C9-4450-9D56-63592C6887AB}|UnitTesting\\UnitTesting.csproj|solutionrelative:unittesting\\suppliertest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|c:\\git\\corrsuiteintegration\\core\\handlers\\inbound\\corrdata\\implementation\\supplierhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|solutionrelative:core\\handlers\\inbound\\corrdata\\implementation\\supplierhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\repo\\corrdatarepo\\implementation\\supplierrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\repo\\corrdatarepo\\implementation\\supplierrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\repo\\corrdatarepo\\interface\\isupplierrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\repo\\corrdatarepo\\interface\\isupplierrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\dbcontext\\corrdata\\dbentity\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\dbcontext\\corrdata\\dbentity\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|c:\\git\\corrsuiteintegration\\domain\\domainobjects\\supplierdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|solutionrelative:domain\\domainobjects\\supplierdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|c:\\git\\corrsuiteintegration\\domain\\domainobjects\\intgentity\\validationentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|solutionrelative:domain\\domainobjects\\intgentity\\validationentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|c:\\git\\corrsuiteintegration\\api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|solutionrelative:api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|c:\\git\\corrsuiteintegration\\api\\controller\\dataimport\\corrdata\\suppliercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|solutionrelative:api\\controller\\dataimport\\corrdata\\suppliercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{054B718A-F5C9-4450-9D56-63592C6887AB}|UnitTesting\\UnitTesting.csproj|c:\\git\\corrsuiteintegration\\unittesting\\bodmessagetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{054B718A-F5C9-4450-9D56-63592C6887AB}|UnitTesting\\UnitTesting.csproj|solutionrelative:unittesting\\bodmessagetest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|c:\\git\\corrsuiteintegration\\api\\controller\\base\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|solutionrelative:api\\controller\\base\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\dbcontext\\validationentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\dbcontext\\validationentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|c:\\git\\corrsuiteintegration\\core\\mappings\\entitymapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|solutionrelative:core\\mappings\\entitymapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\dbcontext\\corrtrans\\corrtransactdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\dbcontext\\corrtrans\\corrtransactdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|c:\\git\\corrsuiteintegration\\domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|solutionrelative:domain\\domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\dbcontext\\corrdata\\corrdatadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\dbcontext\\corrdata\\corrdatadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\repo\\corrdatarepo\\implementation\\fluterepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\repo\\corrdatarepo\\implementation\\fluterepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|c:\\git\\corrsuiteintegration\\core\\handlers\\inbound\\corrdata\\implementation\\flutehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|solutionrelative:core\\handlers\\inbound\\corrdata\\implementation\\flutehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|c:\\git\\corrsuiteintegration\\api\\controller\\dataimport\\corrdata\\flutecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|solutionrelative:api\\controller\\dataimport\\corrdata\\flutecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|c:\\git\\corrsuiteintegration\\infrastructure\\dbcontext\\corrdata\\dbentity\\flute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D539835A-7847-4014-8827-59ABAC339C2C}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\dbcontext\\corrdata\\dbentity\\flute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|c:\\git\\corrsuiteintegration\\core\\handlers\\inbound\\corrdata\\interface\\iflutehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B72F0B10-02B7-4D61-B0C3-8C9D53327EBC}|core\\core.csproj|solutionrelative:core\\handlers\\inbound\\corrdata\\interface\\iflutehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|c:\\git\\corrsuiteintegration\\domain\\domainobjects\\plantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{805F5FAB-8352-4D2E-97B9-62EEF8DC8446}|domain\\domain.csproj|solutionrelative:domain\\domainobjects\\plantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|c:\\git\\corrsuiteintegration\\api\\controller\\boardgradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D75FD6C2-F502-49AC-9F00-AA6E10820194}|api\\api.csproj|solutionrelative:api\\controller\\boardgradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ISupplierRepo.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Interface\\ISupplierRepo.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Repo\\CorrDataRepo\\Interface\\ISupplierRepo.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Interface\\ISupplierRepo.cs",
+              "RelativeToolTip": "Infrastructure\\Repo\\CorrDataRepo\\Interface\\ISupplierRepo.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-30T23:46:24.2Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cf577b8c-4134-11d2-83e5-00c04f9902c1}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SupplierRepo.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Implementation\\SupplierRepo.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Repo\\CorrDataRepo\\Implementation\\SupplierRepo.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Implementation\\SupplierRepo.cs",
+              "RelativeToolTip": "Infrastructure\\Repo\\CorrDataRepo\\Implementation\\SupplierRepo.cs",
+              "ViewState": "AQIAAAUAAAAAAAAAAAAqwAwAAAAXAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-30T23:42:14.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SupplierTest.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\UnitTesting\\SupplierTest.cs",
+              "RelativeDocumentMoniker": "UnitTesting\\SupplierTest.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\UnitTesting\\SupplierTest.cs*",
+              "RelativeToolTip": "UnitTesting\\SupplierTest.cs*",
+              "ViewState": "AQIAAEgAAAAAAAAAAAAuwEkAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-30T20:49:47.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ValidationEntity.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\IntgEntity\\ValidationEntity.cs",
+              "RelativeDocumentMoniker": "domain\\DomainObjects\\IntgEntity\\ValidationEntity.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\IntgEntity\\ValidationEntity.cs",
+              "RelativeToolTip": "domain\\DomainObjects\\IntgEntity\\ValidationEntity.cs",
+              "ViewState": "AQIAABkAAAAAAAAAAAAqwCMAAAAjAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:42:29.67Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Supplier.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\DbEntity\\Supplier.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\DbContext\\CorrData\\DbEntity\\Supplier.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\DbEntity\\Supplier.cs",
+              "RelativeToolTip": "Infrastructure\\DbContext\\CorrData\\DbEntity\\Supplier.cs",
+              "ViewState": "AQIAAD0AAAAAAAAAAAAawEgAAAA2AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:42:01.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SupplierDto.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\SupplierDto.cs",
+              "RelativeDocumentMoniker": "domain\\DomainObjects\\SupplierDto.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\SupplierDto.cs",
+              "RelativeToolTip": "domain\\DomainObjects\\SupplierDto.cs",
+              "ViewState": "AQIAAD0AAAAAAAAAAAAUwEMAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:04:03.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SupplierHandler.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Implementation\\SupplierHandler.cs",
+              "RelativeDocumentMoniker": "core\\Handlers\\Inbound\\CorrData\\Implementation\\SupplierHandler.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Implementation\\SupplierHandler.cs",
+              "RelativeToolTip": "core\\Handlers\\Inbound\\CorrData\\Implementation\\SupplierHandler.cs",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAqwBIAAABRAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:03:14.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SupplierController.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\DataImport\\CorrData\\SupplierController.cs",
+              "RelativeDocumentMoniker": "api\\Controller\\DataImport\\CorrData\\SupplierController.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\DataImport\\CorrData\\SupplierController.cs",
+              "RelativeToolTip": "api\\Controller\\DataImport\\CorrData\\SupplierController.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAAQwBkAAAA5AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:50:10.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\api\\appsettings.json",
+              "RelativeDocumentMoniker": "api\\appsettings.json",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\api\\appsettings.json",
+              "RelativeToolTip": "api\\appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAABEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-01-22T11:58:08.297Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BodMessageTest.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\UnitTesting\\BodMessageTest.cs",
+              "RelativeDocumentMoniker": "UnitTesting\\BodMessageTest.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\UnitTesting\\BodMessageTest.cs",
+              "RelativeToolTip": "UnitTesting\\BodMessageTest.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAsAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-09T13:45:10.434Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\Base\\BaseController.cs",
+              "RelativeDocumentMoniker": "api\\Controller\\Base\\BaseController.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\Base\\BaseController.cs",
+              "RelativeToolTip": "api\\Controller\\Base\\BaseController.cs",
+              "ViewState": "AQIAAAoAAAAAAAAAAAAlwBQAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:50:39.167Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ValidationEntity.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\ValidationEntity.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\DbContext\\ValidationEntity.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\ValidationEntity.cs",
+              "RelativeToolTip": "Infrastructure\\DbContext\\ValidationEntity.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAH4AAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-28T22:01:09.968Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "domain.csproj",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\domain\\domain.csproj",
+              "RelativeDocumentMoniker": "domain\\domain.csproj",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\domain\\domain.csproj",
+              "RelativeToolTip": "domain\\domain.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-01-28T18:35:46.535Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EntityMapper.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\core\\Mappings\\EntityMapper.cs",
+              "RelativeDocumentMoniker": "core\\Mappings\\EntityMapper.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\core\\Mappings\\EntityMapper.cs",
+              "RelativeToolTip": "core\\Mappings\\EntityMapper.cs",
+              "ViewState": "AQIAAEgAAAAAAAAAAAAAwFUAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-24T16:55:56.599Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CorrTransactDbContext.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrTrans\\CorrTransactDbContext.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\DbContext\\CorrTrans\\CorrTransactDbContext.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrTrans\\CorrTransactDbContext.cs",
+              "RelativeToolTip": "Infrastructure\\DbContext\\CorrTrans\\CorrTransactDbContext.cs",
+              "ViewState": "AQIAACwAAAAAAAAAAAAgwDgAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-19T21:52:12.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CorrDataDbContext.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\CorrDataDbContext.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\DbContext\\CorrData\\CorrDataDbContext.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\CorrDataDbContext.cs",
+              "RelativeToolTip": "Infrastructure\\DbContext\\CorrData\\CorrDataDbContext.cs",
+              "ViewState": "AQIAAB0AAAAAAAAAAAApwCYAAAAZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-19T21:50:35.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "FluteRepo.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Implementation\\FluteRepo.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Repo\\CorrDataRepo\\Implementation\\FluteRepo.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\Repo\\CorrDataRepo\\Implementation\\FluteRepo.cs",
+              "RelativeToolTip": "Infrastructure\\Repo\\CorrDataRepo\\Implementation\\FluteRepo.cs",
+              "ViewState": "AQIAABoAAAAAAAAAAAAswBYAAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-27T02:35:51.097Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FluteController.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\DataImport\\CorrData\\FluteController.cs",
+              "RelativeDocumentMoniker": "api\\Controller\\DataImport\\CorrData\\FluteController.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\DataImport\\CorrData\\FluteController.cs",
+              "RelativeToolTip": "api\\Controller\\DataImport\\CorrData\\FluteController.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAAQwBkAAAA/AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T13:44:38.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FluteHandler.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Implementation\\FluteHandler.cs",
+              "RelativeDocumentMoniker": "core\\Handlers\\Inbound\\CorrData\\Implementation\\FluteHandler.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Implementation\\FluteHandler.cs",
+              "RelativeToolTip": "core\\Handlers\\Inbound\\CorrData\\Implementation\\FluteHandler.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAgwBQAAAA8AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-19T18:23:38.892Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Flute.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\DbEntity\\Flute.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\DbContext\\CorrData\\DbEntity\\Flute.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\Infrastructure\\DbContext\\CorrData\\DbEntity\\Flute.cs",
+              "RelativeToolTip": "Infrastructure\\DbContext\\CorrData\\DbEntity\\Flute.cs",
+              "ViewState": "AQIAACUAAAAAAAAAAADwvwYAAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-21T13:52:34.668Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IFluteHandler.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Interface\\IFluteHandler.cs",
+              "RelativeDocumentMoniker": "core\\Handlers\\Inbound\\CorrData\\Interface\\IFluteHandler.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\core\\Handlers\\Inbound\\CorrData\\Interface\\IFluteHandler.cs",
+              "RelativeToolTip": "core\\Handlers\\Inbound\\CorrData\\Interface\\IFluteHandler.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-19T18:14:12.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PlantDto.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\PlantDto.cs",
+              "RelativeDocumentMoniker": "domain\\DomainObjects\\PlantDto.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\domain\\DomainObjects\\PlantDto.cs",
+              "RelativeToolTip": "domain\\DomainObjects\\PlantDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-09T13:34:09.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "BoardGradeController.cs",
+              "DocumentMoniker": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\BoardGradeController.cs",
+              "RelativeDocumentMoniker": "api\\Controller\\BoardGradeController.cs",
+              "ToolTip": "C:\\Git\\CorrSuiteIntegration\\api\\Controller\\BoardGradeController.cs",
+              "RelativeToolTip": "api\\Controller\\BoardGradeController.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAIBJwB4AAABFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-08T14:17:03.371Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

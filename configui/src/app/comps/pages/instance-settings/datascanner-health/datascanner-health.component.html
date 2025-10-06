@@ -1,0 +1,16 @@
+<div class="cls-health-check-container">
+    <div class="cls-health-check">
+        <div class="cls-page-header">
+            <span>Data Scanner Health Check</span>
+            <span>Check the health of the data scanner</span>
+        </div>
+        <div class="cls-health-check-section">
+            <span [class.cls-unhealthy]="error" [class.cls-healthy]="!error" class="cls-health-status">
+                {{ status }}
+            </span>
+            <span>
+                <button pButton type="button" label="Restart Service" (click)="restartService()"></button>
+            </span>
+        </div>
+    </div>
+</div>

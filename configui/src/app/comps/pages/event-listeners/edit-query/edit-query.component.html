@@ -1,0 +1,50 @@
+
+<div class="cls-edit-query">
+@if (eventconfig != null) {
+    <div class="cls-scroll-container">
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">Event Type (query, api, etc)</div>
+            <div class="cls-edit-form-value">
+                <input pInputText type="text" [(ngModel)]="eventconfig.EventType">
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">Data (can be sql query or any data to help this event listener)</div>
+            <div class="cls-edit-form-value cls-border">
+                <ngx-monaco-editor class="my-code-editor" (onInit)="initSqlEditor($event)" #sqlEditor
+                style="height:400px; width: 100%;"
+                [(ngModel)]="eventconfig.Data" [options]="editorOptions"></ngx-monaco-editor>
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">API URL</div>
+            <div class="cls-edit-form-value">
+                <input pInputText type="text" [(ngModel)]="eventconfig.ApiUrl">
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">API Key</div>
+            <div class="cls-edit-form-value">
+                <input pInputText type="text" [(ngModel)]="eventconfig.ApiKey">
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">API Secret</div>
+            <div class="cls-edit-form-value">
+                <input pInputText type="text" [(ngModel)]="eventconfig.ApiSecret">
+            </div>
+        </div>
+        <div class="cls-edit-form-section">
+            <div class="cls-edit-form-label">Other Attributes</div>
+            <div class="cls-edit-form-value cls-border">
+                <ngx-monaco-editor class="my-code-editor" (onInit)="initEditor($event)"
+                [(ngModel)]="eventconfig.OtherAttributes" [options]="editorOptionsJson"></ngx-monaco-editor>
+            </div>
+        </div>
+    </div>
+    <div class="cls-button-row">
+        <!-- <button pButton label="Cancel" class="p-button-secondary" (click)="close()"></button> -->
+        <button pButton label="Save" (click)="save()"></button>
+    </div>
+}
+</div>

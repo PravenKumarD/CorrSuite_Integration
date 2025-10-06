@@ -1,0 +1,32 @@
+FROM node AS build-env
+
+# Set the working directory to /App.
+WORKDIR /App
+
+# Copy all files from the current directory to /App in the container.
+COPY ./configui ./
+RUN rm -rf node_modules
+
+RUN mkdir node_modules
+RUN cp -r ./static_deps/* ./node_modules
+
+# Install dependencies using npm.
+RUN npm install
+
+# Build the project using npm.
+RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build
+
+FROM nginx
+
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+EXPOSE 8083
+
+WORKDIR /App
+
+COPY --from=build-env /App/dist/configui .
+COPY nginx/*.conf /etc/nginx/conf.d
+
+COPY docker-entrypoint.sh /
+RUN chmod +x /docker-entrypoint.sh
+

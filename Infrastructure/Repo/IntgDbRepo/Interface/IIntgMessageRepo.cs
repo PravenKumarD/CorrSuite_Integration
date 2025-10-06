@@ -1,0 +1,14 @@
+using corr.integration.common;
+using corr.integration.common.model;
+using eps.radius.common.Interface;
+
+namespace corr.integration.core.intgrepo;
+
+public interface IIntgMessageRepo: IScopedService
+{
+    Task<IntegrationMessage> Save(IntegrationMessage message);
+    Task<bool> UpdateStatus(int msgId, IntegrationMessageStatus status, IntegrationError? error = null);
+    Task<bool> UpdateStatus(int msgId, IntegrationMessageStatus status, Exception? error = null);
+    Task<bool> IncrementRetryCount(int msgId);
+    Task<IntegrationMessage?> Get(int id);
+}

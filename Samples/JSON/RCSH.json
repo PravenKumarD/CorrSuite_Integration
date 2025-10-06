@@ -1,0 +1,92 @@
+{
+  "CorrugatorSchedules": [
+    {
+      "TRANSACTIONINDEX": 1,
+      "PLANTID": "PLANT1",
+      "CORRCODE": "CODE1",
+      "Setup": {
+        "SETUPID": "SETUP1",
+        "BOARDWIDTH": 120.5,
+        "GRADEID": "GRADE1",
+        "PLANNEDSTARTDATE": "2023-01-01T08:00:00",
+        "PLANNEDSTARTTIME": "08:00",
+        "PLANNEDENDDATE": "2023-01-01T16:00:00",
+        "PLANNEDENDTIME": "16:00",
+        "LINER1": "L1",
+        "MEDIUM1": "M1",
+        "LINER2": "L2",
+        "MEDIUM2": "M2",
+        "LINER3": "L3",
+        "MEDIUM3": "M3",
+        "LINER4": "L4",
+        "LINER1WIDTH": 10.5,
+        "MEDIUM1WIDTH": 11.5,
+        "LINER2WIDTH": 12.5,
+        "MEDIUM2WIDTH": 13.5,
+        "LINER3WIDTH": 14.5,
+        "MEDIUM3WIDTH": 15.5,
+        "LINER4WIDTH": 16.5,
+        "SETUPLINK": 100,
+        "TEST": 1,
+        "CTISETUPID": "CTI1",
+        "SETUPINSTRUCTIONS": "Instructions",
+        "Orders": [
+          {
+            "KNIFE": "UK",
+            "ORDERID": "UKO1",
+            "PARTID": "UKP1",
+            "OPERATIONNO": 1,
+            "BLANKWIDTH": 100.5,
+            "BLANKLENGTH": 200.5,
+            "PLANNEDQTY": 1000,
+            "PLANNEDTOTAL": 1000,
+            "NUMBERACROSS": 2,
+            "COMPLETEFLAG": "Y",
+            "OPSTEPNO": 1,
+            "NEXTWORKCENTERID": "UKWC1",
+            "NEXTWORKCENTERDESC": "UK Next WC",
+            "PLANNEDUNITQTY": 1000,
+            "PLANNEDUNITTOTAL": 1000,
+            "ORDERINSTR": "UK Order Instructions"
+          },
+          {
+            "KNIFE": "MK",
+            "ORDERID": "MKO1",
+            "PARTID": "MKP1",
+            "OPERATIONNO": 2,
+            "BLANKWIDTH": 101.5,
+            "BLANKLENGTH": 201.5,
+            "PLANNEDQTY": 1100,
+            "PLANNEDTOTAL": 1100,
+            "NUMBERACROSS": 3,
+            "COMPLETEFLAG": "Y",
+            "OPSTEPNO": 2,
+            "NEXTWORKCENTERID": "MKWC1",
+            "NEXTWORKCENTERDESC": "MK Next WC",
+            "PLANNEDUNITQTY": 1100,
+            "PLANNEDUNITTOTAL": 1100,
+            "ORDERINSTR": "MK Order Instructions"
+          },
+          {
+            "KNIFE": "LK",
+            "ORDERID": "LKO1",
+            "PARTID": "LKP1",
+            "OPERATIONNO": 3,
+            "BLANKWIDTH": 102.5,
+            "BLANKLENGTH": 202.5,
+            "PLANNEDQTY": 1200,
+            "PLANNEDTOTAL": 1200,
+            "NUMBERACROSS": 4,
+            "COMPLETEFLAG": "Y",
+            "OPSTEPNO": 3,
+            "NEXTWORKCENTERID": "LKWC1",
+            "NEXTWORKCENTERDESC": "LK Next WC",
+            "PLANNEDUNITQTY": 1200,
+            "PLANNEDUNITTOTAL": 1200,
+            "ORDERINSTR": "LK Order Instructions"
+          }
+        ]
+      }
+    }
+  ]
+}

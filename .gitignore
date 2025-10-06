@@ -1,0 +1,15 @@
+**/bin
+**/obj
+**/TestResults
+shared-data
+**/CoverageReport
+**/.Ds_Store
+/configui/.angular
+/configui/node_modules
+/configui/dist
+/data
+/artifacts
+/appconfig/wwwroot
+/DataScanner/Logs
+/Logs
+/appconfig/Logs

@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Apache.NMS.ActiveMQ.NetCore" Version="1.7.3" />
+    <PackageReference Include="Apache.NMS.NetCore" Version="1.7.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../common/common.csproj">
+      <GlobalPropertiesToRemove />
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../domain/domain.csproj">
+      <GlobalPropertiesToRemove />
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Infrastructure/Infrastructure.csproj">
+      <GlobalPropertiesToRemove />
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="eFlowClient.dll">
+      <HintPath>libs/eFlowClient.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

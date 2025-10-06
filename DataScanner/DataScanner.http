@@ -1,0 +1,6 @@
+@DataScanner_HostAddress = http://localhost:5211
+
+GET {{DataScanner_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

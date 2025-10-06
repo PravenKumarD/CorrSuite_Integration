@@ -1,0 +1,40 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace corr.transact.dbcontext;
+
+public class CorrTransactReadonlyDbContext: CorrTransactDbContext
+{
+    public CorrTransactReadonlyDbContext() : base()
+    {
+        ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
+    }
+
+    public CorrTransactReadonlyDbContext(DbContextOptions<CorrTransactDbContext> options)
+        : base(options)
+    {
+    }
+
+    [Obsolete("This context is read-only", true)]
+    public new int SaveChanges()
+    {
+        throw new InvalidOperationException("This context is read-only.");
+    }
+
+    [Obsolete("This context is read-only", true)]
+    public new int SaveChanges(bool acceptAll)
+    {
+        throw new InvalidOperationException("This context is read-only.");
+    }
+
+    [Obsolete("This context is read-only", true)]
+    public new Task<int> SaveChangesAsync(CancellationToken token = default)
+    {
+        throw new InvalidOperationException("This context is read-only.");
+    }
+
+    [Obsolete("This context is read-only", true)]
+    public new Task<int> SaveChangesAsync(bool acceptAll, CancellationToken token = default)
+    {
+        throw new InvalidOperationException("This context is read-only.");
+    }
+}

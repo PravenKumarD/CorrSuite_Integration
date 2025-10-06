@@ -1,0 +1,375 @@
+<div class="cls-event-listener-container">
+    <div class="cls-event-listeners" [style.height.px]="getListenerContainerHeight()">
+        <div class="cls-page-header">
+            <span>Export Event Listeners</span>
+            <span>Configure all event listeners here. Both for bulk export and real time data synchronizations</span>
+            <span class="cls-actios-section">
+                <button pButton severity="warning" pTooltip="Activate" label="Activate" (click)="activate(true, $event)">
+                    <i class="fa-solid fa-bolt"></i>
+                </button>
+                <button pButton severity="warning" pTooltip="Deactivate" label="Deactivate" (click)="activate(false, $event)">
+                    <i class="fa-solid fa-bolt-slash"></i>
+                </button>
+                <button pButton type="button" pTooltip="Refresh" label="Refresh" (click)="getEventListeners()">
+                    <i class="fa-solid fa-refresh"></i>
+                </button>
+                <button pButton type="button" pTooltip="Add New Listener" label="Add New Listener" (click)="addNewListener()">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button pButton type="button" pTooltip="New Bulk Sync" label="New Sync" (click)="startNewSync()">
+                    <i class="fa-solid fa-sparkles"></i>
+                </button>
+            </span>
+        </div>
+        <p-table [value]="eventListeners" [scrollHeight]="getListenerTableHeight()" [scrollable]="true" #listenerTable
+            [tableStyle]="{ 'min-width': '50rem', width: '100%' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>Tag</th>
+                    <th>Event</th>
+                    <th>Entity</th>
+                    <th>Bulk Sync</th>
+                    <th>Category</th>
+                    <th>Frequency</th>
+                    <th>Group</th>
+                    <th>Seq</th>
+                    <th>Last Scan</th>
+                    <th>Status</th>
+                    <th>Last Status</th>
+                    <th>Active</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>
+                        <p-checkbox 
+                            [(ngModel)]="selectAll"
+                            [binary]="true" 
+                            (onChange)="selectAllListeners($event, listenerTable)"
+                            inputId="binary" />
+                    </th>
+                    <th>
+                        <!-- <p-columnFilter 
+                            type="text" 
+                            field="Tag" 
+                            placeholder="Search By Tag" 
+                            ariaLabel="" /> -->
+                        <p-columnFilter field="Tag" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="uniqTags"
+                                    (onChange)="filter($event.value.Tag != 'All' ? $event.value.Tag : '')"
+                                    optionLabel="Tag"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span class="cls-badge" [style.background]="item.Color">
+                                            {{ item.Tag }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter 
+                            type="text" 
+                            field="EventName" 
+                            placeholder="Search Event" 
+                            ariaLabel="" />
+                    </th>
+                    <th>
+                        <p-columnFilter 
+                            type="text" 
+                            field="EntityName" 
+                            placeholder="Search Entity" 
+                            ariaLabel="" />
+                    </th>
+                    <th>
+                        <p-columnFilter field="BulkSync" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="bulkSyncOptions"
+                                    (onChange)="filter($event.value.value != 'all' ? $event.value.value : '')"
+                                    optionLabel="label"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [class]="style.getCategoryClassNameFilter(item.value)">
+                                            {{ item.label }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter 
+                            type="text" 
+                            field="Destination" 
+                            placeholder="Search Category" 
+                            ariaLabel="" />
+                    </th>
+                    <th></th>
+                    <th>
+                        <p-columnFilter 
+                            type="text" 
+                            field="GroupName" 
+                            placeholder="Search Group" 
+                            ariaLabel="" />
+                    </th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th>
+                        <p-columnFilter field="IsActive" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="activeOptions" 
+                                    (onChange)="filter($event.value.value != 'all' ? $event.value.value : '')"
+                                    optionLabel="label" 
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [class]="style.getListenerActiveClassFilter(item.value)">
+                                            {{ item.label }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-listener>
+                <tr [class.selectedRow]="selectedListener == listener">
+                    <td>
+                        <i class="fa-solid fa-pen-to-square" (click)="editListener(listener)"></i>
+                    </td>
+                    <td>
+                        <p-checkbox 
+                            [(ngModel)]="listener.Selected" 
+                            [binary]="true" 
+                            inputId="binary" />
+                    </td>
+                    <td>
+                        <span class="cls-badge" [style.background]="listener.Color">{{ listener.Tag }}</span>
+                    </td>
+                    <td>{{ listener.EventName }}</td>
+                    <td>{{ listener.EntityName }}</td>
+                    <td>
+                        <span [class]="style.getCategoryClassName(listener)">
+                            {{ listener.BulkSync ? "Yes" : "No" }}
+                        </span>
+                    </td>
+                    <td>
+                        <span>{{ listener.Destination }}</span>
+                    </td>
+                    
+                    <td>{{ listener.Frequency }}</td>
+                    <td>{{ listener.GroupName }}</td>
+                    <td>{{ listener.Sequence }}</td>
+                    <td>
+                        {{ listener.LastScanDelta | timeAgo }}
+                    </td>
+                    <td>
+                        <span [class]="style.getListenerStatusClass(listener)">
+                            {{ style.getListenerStatus(listener) }} 
+                        </span>
+                    </td>
+                    <td>
+                        <i class="fa-solid fa-triangle-exclamation danger" 
+                            *ngIf="style.isListenerError(listener)"
+                            (click)="showListenerError(op, $event, listener)" style="margin-right: 10px;"></i>
+                        <i class="fa-solid fa-circle-info" 
+                            *ngIf="style.isDetailsExists(listener)"
+                            (click)="showListenerError(op, $event, listener)" style="margin-right: 10px;"></i>
+                        <span [class]="style.getLastListenerStatusClass(listener)">
+                            {{ style.getLastListenerStatus(listener) }} 
+                        </span>
+                    </td>
+                    <td>
+                        <span [class]="style.getListenerActiveClass(listener)">
+                            <i class="fa-solid fa-box" *ngIf="style.isArchieved(listener)"></i>
+                            {{ listener.IsActive ? "Active" : "Inactive" }}
+                        </span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog header="Edit Event Target" [modal]="true" [(visible)]="editTargetFlag">
+    <app-edit-target [target]="selectedTarget" (closeEditTarget)="closeEditTarget($event)"></app-edit-target>
+</p-dialog>
+
+<p-dialog header="Add Event Target" [modal]="true" [(visible)]="addTargetFlag">
+    <app-edit-target [mode]="'add'" [target]="newTarget" (closeEditTarget)="closeAddTarget($event)"></app-edit-target>
+</p-dialog>
+
+<p-dialog header="Add Event Query" [modal]="true" [(visible)]="addNewQueryFlag" *ngIf="addNewQueryFlag">
+    <app-add-new-query [mode]="addNewQueryMode" [eventListener]="selectedListener"
+        [eventListenerQuery]="selectedEventQuery" (close)="closeAddQuery($event)">
+    </app-add-new-query>
+</p-dialog>
+
+<p-sidebar [(visible)]="showListenerEdit" *ngIf="showListenerEdit" position="right"
+    styleClass="cls-sidebar-half-width" 
+    (onHide)="showListenerEdit = false">
+    <ng-template pTemplate="header">
+        <span class="font-semibold text-xl">Edit Event Listener</span>
+    </ng-template>
+    <p-tabView (activeIndexChange)="onTabChange($event)">
+        <p-tabPanel header="Listener">
+            <app-edit-listener [listener]="selectedListener" (close)="closeEditListener($event)"></app-edit-listener>
+        </p-tabPanel>
+        <p-tabPanel header="Query">
+            <app-edit-query [eventconfig]="eventListenerConfig" (closeEditQuery)="closeEditQuery(false)"
+                [index]="selectedIndex"
+                (close)="closeEditQuery($event)"></app-edit-query>
+        </p-tabPanel>
+        <p-tabPanel header="Targets">
+            <div class="cls-event-targets">
+                <div class="cls-page-header">
+                    <span>Listener Targets</span>
+                    <span>Tell me what to do with the data from the event. Where to send this data</span>
+                    <span class="cls-actios-section" pTooltip="Add New Target">
+                        <button pButton type="button" label="Add Target" (click)="addTarget()">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </span>
+                </div>
+                <p-table [value]="targets" [tableStyle]="{ 'min-width': '50rem', width: '100%' }">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th></th>
+                            <th>Active</th>
+                            <th>Destination</th>
+                            <th>Type</th>
+                            <th>Attributes</th>
+                            <th>EventClass</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-target>
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-pen-to-square" (click)="editTarget(target)"></i>
+                            </td>
+                            <td>
+                                <span class="cls-badge" [class]="style.getTargetStatusClass(target)">
+                                    {{ target.IsActive ? 'Yes' : 'No' }}
+                                </span>
+                            </td>
+                            <td>{{ target.Destination }}</td>
+                            <td>{{ target.Type }}</td>
+                            <td>{{ target.Attributes }}</td>
+                            <td>{{ target.EventClass }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Additional Query">
+            <div class="cls-configurations" [style.height.px]="getConfigSectionHeight()">
+                <div class="cls-page-header">
+                    <span>Additional Event Queries</span>
+                    <span>Additional queries to get the data for this event</span>
+                    <span class="cls-actios-section" pTooltip="Add New Query">
+                        <i class="fa-light fa-sparkles" (click)="addQuery()"></i>
+                    </span>
+                </div>
+                <p-table [value]="eventQueries" [tableStyle]="{ width: '100%' }" [scrollHeight]="gettargetScrollHeight()">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width: 20px;"></th>
+                            <th style="width: 100px;">Name</th>
+                            <th style="width: 200px;">Query</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-query>
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-pen-to-square" (click)="editEventQuery(query)"></i>
+                            </td>
+                            <td>
+                                <span class="cls-query-name" pTooltip="{{ query.Name }}">
+                                    {{ query.Name }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="cls-query-text" pTooltip="{{ query.Query }}">
+                                    {{ query.Query }}
+                                </span>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-tabPanel>
+    </p-tabView>
+</p-sidebar>
+
+<p-overlayPanel #op appendTo="body" styleClass="cls-listener-error-container">
+@if (selectedListenerForDetails != null) {
+    <div class="cls-listener-status">
+        <div class="cls-listener-status-row">
+            <span>Status</span>
+            <span>
+                <span [class]="style.getListenerStatusClass(selectedListenerForDetails)">
+                    {{ style.getListenerStatus(selectedListenerForDetails) }} 
+                </span>
+            </span>
+        </div>
+        <div class="cls-listener-status-row">
+            <span>Last Scanned</span>
+
+            @if (selectedListenerForDetails.EventScanStatus != null 
+                && selectedListenerForDetails.EventScanStatus.length > 0
+                && selectedListenerForDetails.EventScanStatus[0].LastScanDelta) {
+                <span>{{ selectedListenerForDetails.EventScanStatus[0].LastScanDelta | timeAgo }}</span> 
+            }
+            @if (selectedListenerForDetails.EventScanStatus == null 
+                || selectedListenerForDetails.EventScanStatus.length == 0) {
+                <span translate>Never</span>
+            }
+        </div>
+        <div class="cls-listener-status-row">
+            <span>Export Count</span>
+
+            @if (selectedListenerForDetails.EventScanStatus != null 
+                && selectedListenerForDetails.EventScanStatus.length > 0
+                && selectedListenerForDetails.EventScanStatus[0].LastScanDelta) {
+                <span>{{ selectedListenerForDetails.EventScanStatus[0].Pointer }}</span> 
+            }
+        </div>
+        <div class="cls-listener-status-row">
+            <span>Last Export Count</span>
+
+            @if (selectedListenerForDetails.EventScanStatus != null 
+                && selectedListenerForDetails.EventScanStatus.length > 0
+                && selectedListenerForDetails.EventScanStatus[0].LastScanDelta) {
+                <span>{{ selectedListenerForDetails.EventScanStatus[0].Count }}</span> 
+            }
+        </div>
+        <div class="cls-listener-status-row">
+            <span>Last Error</span>
+
+            @if (selectedListenerForDetails.EventScanStatus != null 
+                && selectedListenerForDetails.EventScanStatus.length > 0
+                && selectedListenerForDetails.EventScanStatus[0].LastScanDelta) {
+                <span class="danger" pTooltip="{{ error?.code }} - {{ error?.message }}">
+                    {{ error?.code }} - {{ error?.message }}
+                </span>
+            }
+        </div>
+        @if (selectedListenerForDetails.EventScanStatus != null 
+                && selectedListenerForDetails.EventScanStatus.length > 0
+                && (selectedListenerForDetails.EventScanStatus[0].Retry || 0) > 1) {
+            <div class="cls-button-row">
+                <button pButton label="{{ 'Reset Error' | translate }}" class="p-button-warning" (click)="retryListener(selectedListenerForDetails)"></button>
+            </div>    
+        }
+    </div>
+    
+}
+</p-overlayPanel>

@@ -1,0 +1,159 @@
+<div class="cls-event-listener-container">
+    <div class="cls-event-listeners" [style.height.px]="getListenerContainerHeight()">
+        <div class="cls-page-header">
+            <span>All Targets</span>
+            <span>View and edit all targets and enable / disable them</span>
+            <span class="cls-actios-section">
+                <button pButton severity="warning" pTooltip="Activate" label="Activate" (click)="activate(true, $event)">
+                    <i class="fa-solid fa-bolt"></i>
+                </button>
+                <button pButton severity="warning" pTooltip="Deactivate" label="Deactivate" (click)="activate(false, $event)">
+                    <i class="fa-solid fa-bolt-slash"></i>
+                </button>
+                <button pButton type="button" pTooltip="Refresh" label="Refresh" (click)="getEventTargets()">
+                    <i class="fa-solid fa-refresh"></i>
+                </button>
+                
+                <!-- 
+                <button pButton type="button" pTooltip="Add New Listener" label="Add New Listener" (click)="addNewListener()">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button pButton type="button" pTooltip="New Bulk Sync" label="New Sync" (click)="startNewSync()">
+                    <i class="fa-solid fa-sparkles"></i>
+                </button> -->
+            </span>
+        </div>
+        <p-table [value]="targets" [scrollHeight]="getListenerTableHeight()" [scrollable]="true" #listenerTable
+            [tableStyle]="{ 'min-width': '50rem', width: '100%' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th>Destination</th>
+                    <th>Type</th>
+                    <th>Format</th>
+                    <th>Event Class</th>
+                    <th>Active</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>
+                        &nbsp;
+                        <p-checkbox 
+                            [(ngModel)]="selectAll"
+                            [binary]="true" 
+                            (onChange)="selectAllListeners($event, listenerTable)"
+                            inputId="binary" />
+                    </th>
+                    <th>
+                        <p-columnFilter field="Destination" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="uniqDestinations"
+                                    (onChange)="filter($event.value.Dest != 'All' ? $event.value.Dest : '')"
+                                    optionLabel="Dest"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [style.background]="item.Color">
+                                            {{ item.Dest }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter field="Type" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="uniqTypes"
+                                    (onChange)="filter($event.value.Type != 'All' ? $event.value.Type : '')"
+                                    optionLabel="Type"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [style.background]="item.Color">
+                                            {{ item.Type }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter field="Format" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="uniqFormats"
+                                    (onChange)="filter($event.value.Format != 'All' ? $event.value.Format : '')"
+                                    optionLabel="Format"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [style.background]="item.Color">
+                                            {{ item.Format }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter 
+                            type="text" 
+                            field="EventClass" 
+                            placeholder="Search Event Class" 
+                            ariaLabel="" />
+                    </th>
+                    <th>
+                        <p-columnFilter field="IsActive" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown appendTo="body"
+                                    [options]="statusOpts"
+                                    (onChange)="filter($event.value.value != 'All' ? $event.value.value : '')"
+                                    optionLabel="label"
+                                    placeholder="">
+                                    <ng-template let-item pTemplate="item">
+                                        <span [style.background]="item.Color">
+                                            {{ item.label }}
+                                        </span>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-target>
+                <tr>
+                    <td>
+                        <i class="fa-solid fa-pen-to-square" (click)="editTarget(target)"></i>
+                    </td>
+                    <td>
+                        <p-checkbox 
+                            [(ngModel)]="target.Selected" 
+                            [binary]="true" 
+                            inputId="binary" />
+                    </td>
+                    <td>
+                        <span>{{ target.Destination }}</span>
+                    </td>
+                    <td>
+                        <span>{{ target.Type }}</span>
+                    </td>
+                    <td>
+                        <span>{{ target.Format }}</span>
+                    </td>
+                    <td>
+                        <span>{{ target.EventClass }}</span>
+                    </td>
+                    <td>
+                        <span class="cls-barge" [class]="style.getTargetStatusClass(target)">{{ target.IsActive ? 'Yes' : 'No' }}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog header="Edit Event Target" [modal]="true" [(visible)]="editTargetFlag">
+    <app-edit-target [target]="selectedTarget" (closeEditTarget)="closeEditTarget($event)"></app-edit-target>
+</p-dialog>

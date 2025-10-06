@@ -1,0 +1,198 @@
+name: CorrSuiteIntegration
+services:
+  corr-intg-web:
+    image: ghcr.io/eps-dockermanager/corr-intg-web:${ENV_IMAGE_VER}
+    container_name: corr-intg-web
+    ports:
+      - 9084:8083
+    networks:
+      - corr-intg
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8083 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ./data/nginx/cert:/cert
+  corr-intg-db:
+    image: ghcr.io/eps-dockermanager/corr-intg-db:${ENV_IMAGE_VER}
+    container_name: corr-intg-db
+    volumes:
+      - ./data/corr-intg-db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: corrintg
+      POSTGRES_USER: corrintgdbuser
+      POSTGRES_PASSWORD: corrintgdbpwd
+    ports:
+      - '5435:5432'
+    networks:
+      - corr-intg
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: '1024MB'
+  corr-intg-dbmgr:
+    image: ghcr.io/eps-dockermanager/corr-intg-dbmgr:${ENV_IMAGE_VER}
+    container_name: corr-intg-dbmgr
+    depends_on:
+      corr-intg-db:
+        condition: service_healthy
+    environment:
+    - LIQUIBASE_COMMAND_URL=jdbc:postgresql://corr-intg-db:5432/corrintg
+    - LIQUIBASE_COMMAND_CHANGELOG_FILE=/changelog.xml
+    - LIQUIBASE_COMMAND_USERNAME=corrintgdbuser
+    - LIQUIBASE_COMMAND_PASSWORD=corrintgdbpwd
+    command: liquibase --contexts=postgres update
+    networks:
+      - corr-intg
+  corr-intg-api:
+    image: ghcr.io/eps-dockermanager/corr-intg-api:${ENV_IMAGE_VER}
+    container_name: corr-intg-api
+    depends_on:
+      corr-intg-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5040/api/test/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5045
+    ports:
+      - '5045:5045'
+    volumes:
+      - ./data/api:/App/data
+      - ./data/Logs:/Logs
+    networks:
+      - corr-intg
+  corr-intg-datascanner:
+    image: ghcr.io/eps-dockermanager/corr-intg-datascanner:${ENV_IMAGE_VER}
+    container_name: corr-intg-datascanner
+    depends_on:
+      corr-intg-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5041/api/corr/datascanner/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5041
+    ports:
+      - '5041:5041'
+    volumes:
+      - ./data/datascanner:/App/data
+      - ./data/Logs:/Logs
+    networks:
+      - corr-intg
+  corr-intg-appconfig:
+    image: ghcr.io/eps-dockermanager/corr-intg-appconfig:${ENV_IMAGE_VER}
+    container_name: corr-intg-appconfig
+    depends_on:
+      corr-intg-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5044/api/corr/config/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5044
+    ports:
+      - '5044:5044'
+    volumes:
+      - ./data/Logs:/Logs
+    networks:
+      - corr-intg
+  corr-intg-prometheus:
+    image: ghcr.io/eps-dockermanager/corr-intg-prometheus:${ENV_IMAGE_VER}
+    profiles: ["monitoring"]
+    container_name: corr-intg-prometheus
+    ports:
+      - "9091:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9090/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    volumes:
+      - ./data/prometheus_data:/prometheus
+    networks:
+      - corr-intg
+  corr-intg-grafana:
+    image: ghcr.io/eps-dockermanager/corr-intg-grafana:${ENV_IMAGE_VER}
+    profiles: ["monitoring"]
+    container_name: corr-intg-grafana
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+    depends_on:
+     - corr-intg-prometheus
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./data/grafana_data:/var/lib/grafana
+    networks:
+      - corr-intg
+
+  blackbox-exporter:
+    image: ghcr.io/eps-dockermanager/corr-blackbox-exporter:${ENV_IMAGE_VER}
+    profiles: ["monitoring"]
+    container_name: blackbox-exporter
+    ports:
+      - "9115:9115"
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+    networks:
+      - corr-intg
+  node-exporter:
+    image: ghcr.io/eps-dockermanager/corr-node-exporter:${ENV_IMAGE_VER}
+    profiles: ["monitoring"]
+    container_name: node-exporter
+    restart: always
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/rootfs
+    networks:
+      - corr-intg
+  cadvisor:
+    image: ghcr.io/eps-dockermanager/corr-cadvisor:${ENV_IMAGE_VER}
+    profiles: ["monitoring"]
+    container_name: cadvisor
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    networks:
+      - corr-intg
+
+networks:
+  corr-intg: {}
+volumes:
+  data:
+    driver: local
+

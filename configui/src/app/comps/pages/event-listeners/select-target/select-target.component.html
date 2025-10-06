@@ -1,0 +1,84 @@
+<div class="cls-edit-target">
+    <div class="cls-edit-listener-destinations">
+        <div class="cls-page-header">
+            <span>Select the component</span>
+            <span>Select the compoenents you want to integrate with</span>
+            <span class="cls-actios-section">
+                <button severity="warning" pButton type="button" label="Cancel" (click)="goBack()" pTooltip="Back">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- <button pButton type="button" label="Add" (click)="addTargetFlag = true" pTooltip="Add new Destination">
+                    <i class="fa-solid fa-plus"></i>
+                </button> -->
+                <button severity="info" pButton type="button" label="Next" (click)="showNext()" pTooltip="Next">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </span>
+        </div>
+        <div class="cls-existing-targets">
+            <div *ngFor="let t of uniqueTargets" class="cls-targets">
+                <span>
+                    <p-checkbox [binary]="true" [(ngModel)]="t.Selected" (onChange)="targetChanged($event)"></p-checkbox>
+                </span>
+                <span>
+                    {{ t.Target }}
+                    <span class="cls-copy-target" (click)="copyDestination(t.Target)">
+                        <i class="fa-solid fa-clone" style="margin-left: 10px;cursor: pointer;" pTooltip="Copy Destination"></i>
+                        Copy
+                    </span>
+                </span>
+            </div>
+        </div>
+        <div class="cls-target-list">
+            <div class="cls-secondary-header">
+                <span>Configured Targets</span>
+                <span>These are the Targets used as per your selection</span>
+            </div>
+            <p-table [value]="selectedTargets" [tableStyle]="{ 'min-width': '50rem', width: '100%' }" 
+                [scrollHeight]="targetTableHeight()" [scrollable]="true">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th></th>
+                        <th>Destination</th>
+                        <th>Type</th>
+                        <th>Format</th>
+                        <th>Attributes</th>
+                        <th>EventClass</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-target>
+                    <tr>
+                        <td class="cls-action-cell">
+                        </td>
+                        <td>{{ target.Destination }}</td>
+                        <td>{{ target.Type }}</td>
+                        <td>{{ target.Format }}</td>
+                        <td>{{ target.Attributes }}</td>
+                        <td>{{ target.EventClass }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog header="Copy the Destination" [modal]="true" [(visible)]="copyDestinationFlag">
+    <div class="cls-copy-destination" style="width: 400px;">
+        <div class="cls-page-header"> 
+            <span></span>
+            <span>You can copy the destination for all listeners</span>
+        </div>
+        <div class="cls-form">
+            <div class="cls-edit-form-section">
+                <div class="cls-edit-form-label">Tag Name</div>
+                <div class="cls-edit-form-value">
+                    <input pInputText type="text" [(ngModel)]="newDestName">
+                </div>
+            </div>
+        </div>
+        <div class="cls-button-row">
+            <button pButton label="Cancel" class="p-button-secondary" (click)="copyDestinationFlag = false"></button>
+            <button pButton label="Copy" [disabled]="newDestName == null || newDestName.trim() == ''" (click)="copyDestinationNow()"></button>
+        </div>
+    </div>
+</p-dialog>

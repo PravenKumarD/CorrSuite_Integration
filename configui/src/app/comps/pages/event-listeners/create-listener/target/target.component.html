@@ -1,0 +1,85 @@
+<div class="cls-edit-target">
+    <div class="cls-edit-listener-destinations">
+        <div class="cls-page-header">
+            <span>Select or add a destination</span>
+            <span>You can select existing destinations or add a new one</span>
+            <span class="cls-actios-section">
+                <button severity="warning" pButton type="button" label="Cancel" (click)="goBack()" pTooltip="Back">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <button pButton type="button" label="Add" (click)="addTargetFlag = true" pTooltip="Add new Destination">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button severity="info" pButton type="button" label="Next" (click)="showNext()" pTooltip="Next">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </span>
+        </div>
+        <p-table [value]="targets" [tableStyle]="{ 'min-width': '50rem', width: '100%' }" 
+            [scrollHeight]="targetTableHeight()" [scrollable]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th></th>
+                    <th>Destination</th>
+                    <th>Type</th>
+                    <th>Format</th>
+                    <th>Attributes</th>
+                    <th>EventClass</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-target>
+                <tr>
+                    <td class="cls-action-cell">
+                        <p-checkbox [binary]="true" [(ngModel)]="target.Selected"></p-checkbox>
+                        <i class="fa-solid fa-clone" pTooltip="Copy Destination" (click)="copyDestination(target)"></i>
+                    </td>
+                    <td>{{ target.Destination }}</td>
+                    <td>{{ target.Type }}</td>
+                    <td>{{ target.Format }}</td>
+                    <td>{{ target.Attributes }}</td>
+                    <td>{{ target.EventClass }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-dialog header="Add Target" [(visible)]="addTargetFlag" [modal]="true" [draggable]="false" [resizable]="false" [closable]="false">
+    <div class="cls-edit-target-section cls-edit-form-section" style="width: 400px;">
+        <div class="cls-edit-form-label">Destination</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Destination">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Type</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Type">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Format</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.Format">
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Attributes</div>
+        <div class="cls-edit-form-value">
+            <!-- <input pInputText type="text" [(ngModel)]="target.Attributes"> -->
+            <ngx-monaco-editor class="my-code-editor" (onInit)="initEditor($event)"
+                [(ngModel)]="code" [options]="editorOptions"></ngx-monaco-editor>
+        </div>
+    </div>
+    <div class="cls-edit-target-section cls-edit-form-section">
+        <div class="cls-edit-form-label">Event Class</div>
+        <div class="cls-edit-form-value">
+            <input pInputText type="text" [(ngModel)]="target.EventClass">
+        </div>
+    </div>
+    <div class="cls-button-row">
+        <button pButton severity="secondary" label="Cancel" (click)="onCancel()"></button>
+        <button pButton type="button" label="Add" (click)="addTarget()"></button>
+    </div>
+</p-dialog>
+    

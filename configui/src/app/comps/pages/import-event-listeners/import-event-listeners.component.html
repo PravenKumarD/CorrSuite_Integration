@@ -1,0 +1,161 @@
+<div class="container">
+    <div class="cls-page-header">
+        <span>Import Event Listeners</span>
+        <span>List of all the Import Listners configured</span>
+        <span class="cls-actios-section">
+            <button pButton severity="warning" pTooltip="Activate" label="Activate" (click)="activate(true, $event)">
+                <i class="fa-solid fa-bolt"></i>
+            </button>
+            <button pButton severity="warning" pTooltip="Deactivate" label="Deactivate" (click)="activate(false, $event)">
+                <i class="fa-solid fa-bolt-slash"></i>
+            </button>
+            <button pButton type="button" pTooltip="Refresh" label="Refresh" (click)="loadListeners(true)">
+                <i class="fa-solid fa-refresh"></i>
+            </button>
+        </span>
+    </div>
+
+  <p-table [value]="eventListeners" [scrollHeight]="getListenerTableHeight()" [scrollable]="true" #listenerTable
+            [tableStyle]="{ 'min-width': '50rem', width: '100%' }">
+    <ng-template pTemplate="header">
+        <tr>
+            <th></th>
+            <th>Tag</th>
+            <th>Entity Name</th>
+            <th>Topic</th>
+            <th>Acknowledgment</th>
+            <th>Last Scan</th>
+            <th>Last Status</th>
+            <th>Active</th>
+        </tr>
+      <tr>
+        <th>
+            <p-checkbox 
+                [(ngModel)]="selectAll"
+                [binary]="true" 
+                (onChange)="selectAllListeners($event, listenerTable)"
+                inputId="binary" />
+        </th>
+        <th>
+            <p-columnFilter field="Tag" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                    <p-dropdown appendTo="body"
+                        [options]="uniqTags"
+                        (onChange)="filter($event.value.Tag != 'All' ? $event.value.Tag : '')"
+                        optionLabel="Tag"
+                        placeholder="">
+                        <ng-template let-item pTemplate="item">
+                            <span class="cls-badge" [style.background]="item.Color">
+                                {{ item.Tag }}
+                            </span>
+                        </ng-template>
+                    </p-dropdown>
+                </ng-template>
+            </p-columnFilter>
+        </th>
+        <th>
+            <p-columnFilter 
+                type="text" 
+                field="Name" 
+                placeholder="Search Entity" 
+                ariaLabel="" />
+        </th>
+        <th>
+            <p-columnFilter 
+                type="text" 
+                field="TopicName" 
+                placeholder="Search Topic" 
+                ariaLabel="" />
+        </th>
+        <th>
+            <p-columnFilter field="IsAcknowledgement" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                    <p-dropdown appendTo="body"
+                        [options]="acknowledgmentOptions" 
+                        (onChange)="filter($event.value.value != 'all' ? $event.value.value : '')"
+                        optionLabel="label" 
+                        placeholder="">
+                        <ng-template let-item pTemplate="item">
+                            <span [class]="style.getCategoryClassNameFilter(item.value)">
+                                {{ item.label }}
+                            </span>
+                        </ng-template>
+                    </p-dropdown>
+                </ng-template>
+            </p-columnFilter>
+        </th>
+        <th></th>
+        <th></th>
+        <th>
+            <p-columnFilter field="IsActive" matchMode="equals" [showMenu]="false" [showClearButton]="false">
+                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                    <p-dropdown appendTo="body"
+                        [options]="activeOptions" 
+                        (onChange)="filter($event.value.value != 'all' ? $event.value.value : '')"
+                        optionLabel="label" 
+                        placeholder="">
+                        <ng-template let-item pTemplate="item">
+                            <span [class]="style.getListenerActiveClassFilter(item.value)">
+                                {{ item.label }}
+                            </span>
+                        </ng-template>
+                    </p-dropdown>
+                </ng-template>
+            </p-columnFilter>
+        </th>        
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item>
+      <tr [class.selected]="item.Selected">
+        <td>
+          <p-checkbox [(ngModel)]="item.Selected" binary="true"></p-checkbox>
+        </td>
+        <td><span class="cls-badge" [style.background]="item.Color">{{ item.Tag }}</span></td>
+        <td>{{ item.Name }}</td>
+        <td>{{ item.TopicName }}</td>
+        <td>
+            <span [class]="style.getBooleanClassName(item)">
+                {{ item.IsAcknowledgement ? "Yes" : "No" }}
+            </span>
+        </td>
+        <td>
+            {{ item.LastScanDelta | timeAgo }}
+        </td>
+        <td>
+            <i class="fa-solid fa-triangle-exclamation danger" 
+                *ngIf="style.isImportListenerError(item)"
+                (click)="showImportListenerError(op, $event, item)" style="margin-right: 10px;"></i>
+            <span [class]="style.getLastImportListenerStatusClass(item)">
+                {{ style.getLastImportListenerStatus(item) }} 
+            </span>
+        </td>
+        <td>
+          <span [ngClass]="style.getListenerActiveClass(item)">
+            {{ item.IsActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+
+<p-overlayPanel #op appendTo="body" styleClass="cls-listener-error-container">
+@if (selectedImportListenerForDetails != null) {
+    <div class="cls-listener-status">
+        
+        <div class="cls-listener-status-row">
+            <span>Last Error</span>
+
+            @if (selectedImportListenerForDetails.LastScanDelta) {
+                <span class="danger" pTooltip="{{ error?.code }} - {{ error?.message }}">
+                    {{ error?.code }} - {{ error?.message }}
+                </span>
+            }
+        </div>
+
+    </div>
+    
+}
+</p-overlayPanel>

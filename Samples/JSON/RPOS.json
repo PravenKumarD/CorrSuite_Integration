@@ -1,0 +1,19 @@
+{
+  "OrderStatuses": [
+    {
+      "TRANSACTIONINDEX": 1,
+      "ORDERID": "ORD123",
+      "PARTID": "PART1",
+      "PLANTID": "PLANT1",
+      "ORDERSTATUS": 0,
+      "PARENTORDERID": "PORD1",
+      "PARENTPARTID": "PPART1",
+      "EVENTDATE": "2023-01-01T08:00:00",
+      "EVENTTIME": "08:00",
+      "TOTALSCHEDQTY": 1000,
+      "STATUSDESCRIPTION": "Scheduled",
+      "DIRECTSTATUS": 1,
+      "DIRECTSTATUSDESCRIPTION": "In Progress"
+    }
+  ]
+}

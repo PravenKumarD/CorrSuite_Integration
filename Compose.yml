@@ -1,0 +1,214 @@
+name: CorrSuiteIntegration
+services:
+  corr-intg-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: corr-intg-web:latest
+    container_name: corr-intg-web
+    ports:
+      - 9084:8083
+    networks:
+      - corr-intg
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8083 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - nginx_cert:/cert
+
+  corr-intg-db:
+    build: ./postgres
+    image: docker.io/library/postgres:latest
+    container_name: corr-intg-db
+    volumes:
+      - corr-intg-db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: corrintg
+      POSTGRES_USER: corrintgdbuser
+      POSTGRES_PASSWORD: corrintgdbpwd
+    ports:
+      - '5435:5432'
+    networks:
+      - corr-intg
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  corr-intg-dbmgr:
+    build: ./liquibase
+    image: docker.io/liquibase/liquibase:latest
+    container_name: corr-intg-dbmgr
+    depends_on:
+      corr-intg-db:
+        condition: service_healthy
+    environment:
+      - LIQUIBASE_COMMAND_URL=jdbc:postgresql://corr-intg-db:5432/corrintg
+      - LIQUIBASE_COMMAND_CHANGELOG_FILE=/changelog.xml
+      - LIQUIBASE_COMMAND_USERNAME=corrintgdbuser
+      - LIQUIBASE_COMMAND_PASSWORD=corrintgdbpwd
+    command: liquibase --contexts=postgres update
+    networks:
+      - corr-intg
+
+  corr-intg-api:
+    build: .
+    image: corr-intg-api:latest
+    container_name: corr-intg-api
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5045/api/test/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5045
+    ports:
+      - '5045:5045'
+    volumes:
+      - api_data:/App/data
+      - ./data/Logs:/Logs
+    networks:
+      - corr-intg
+
+  corr-intg-datascanner:
+    build:
+      context: .
+      dockerfile: Dockerfile.datascanner
+    image: corr-intg-datascanner:latest
+    container_name: corr-intg-datascanner
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5041/api/corr/datascanner/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5041
+    ports:
+      - '5041:5041'
+    volumes:
+      - datascanner:/App/data
+      - ./data/Logs:/Logs
+    networks:
+      - corr-intg
+
+  corr-intg-appconfig:
+    build:
+      context: .
+      dockerfile: Dockerfile.appconfig
+    image: corr-intg-appconfig:latest
+    container_name: corr-intg-appconfig
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5044/api/corr/config/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    environment:
+      HTTP_PORTS: 5044
+    ports:
+      - '5044:5044'
+    volumes:
+      - ./data/Logs:/Logs      
+    networks:
+      - corr-intg
+
+  corr-intg-prometheus:
+    build: ./monitoring/prometheus
+    image: corr-intg-prometheus:latest
+    container_name: corr-intg-prometheus
+    profiles: ["monitoring"]
+    ports:
+      - "9091:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9090/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    volumes:
+      - prometheus_data:/prometheus
+    networks:
+      - corr-intg
+
+  corr-intg-grafana:
+    build: ./monitoring/grafana
+    image: corr-intg-grafana:latest
+    container_name: corr-intg-grafana
+    profiles: ["monitoring"]
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+    depends_on:
+     - corr-intg-prometheus
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - corr-intg
+
+  blackbox-exporter:
+    build: ./monitoring/blackbox-exporter
+    image: corr-blackbox-exporter:latest
+    container_name: blackbox-exporter
+    profiles: ["monitoring"]
+    ports:
+      - "9115:9115"
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+    networks:
+      - corr-intg
+
+  node-exporter:
+    build: ./monitoring/node-exporter
+    image: corr-node-exporter:latest
+    container_name: node-exporter
+    profiles: ["monitoring"]
+    restart: always
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/rootfs
+    networks:
+      - corr-intg
+
+  cadvisor:
+    build: ./monitoring/cAdvisor
+    image: corr-cadvisor:latest
+    container_name: cadvisor
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    networks:
+      - corr-intg
+
+networks:
+  corr-intg: {}
+
+volumes:
+  nginx_cert: {}
+  corr-intg-db_data: {}
+  api_data: {}
+  datascanner: {}
+  prometheus_data: {}
+  grafana_data: {}
